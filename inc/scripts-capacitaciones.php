@@ -169,7 +169,13 @@ function set_inscripcion_data($product_id, $inscripcion_value, $inscripcion_labe
       $is_variable = $product->has_child();
    }
 
-   if ($state_inscripcion === 'abiertas' && !$iniciada) {
+   $has_stock = true; // Default flag for standard products, not managing stock
+
+   if ($product->get_manage_stock()) {
+      $has_stock = $product->get_stock_quantity() > 0;
+   }
+
+   if ($state_inscripcion === 'abiertas' && !$iniciada && $has_stock) {
       if ($is_variable) {
          $variations_ids = $product->get_children();
 
