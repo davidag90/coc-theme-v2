@@ -12,7 +12,7 @@ include_once(__DIR__  . '/inc/scripts-capacitaciones.php');
 the_post();
 
 $capacitacion_data = get_capacitacion_data(get_the_ID());
-$iniciada = check_started($capacitacion_data['fecha_inicio_dateformat']);
+$iniciada = has_event_started($capacitacion_data['fecha_inicio_dateformat']);
 $related_especialidades = set_related_especialidades($capacitacion_data['especialidades_relativas'], $capacitacion_data['especialidad_slug']);
 ?>
 

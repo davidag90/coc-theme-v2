@@ -17,11 +17,13 @@ function get_capacitacion_data($id_capacitacion)
    return $data;
 }
 
-function check_started($inicio)
+function has_event_started($event_start_date)
 {
-   $hoy = date('Ymd');
+   $event_date = DateTimeImmutable::createFromFormat('Ymd', $event_start_date);
+   $trigger_date = $event_date->modify('-1 day')->setTime(0, 0, 0);
+   $today = new DateTimeImmutable('today');
 
-   return $inicio <= $hoy;
+   return $today >= $trigger_date;
 }
 
 function set_related_especialidades($related_especialidades, $especialidad_base_slug)
