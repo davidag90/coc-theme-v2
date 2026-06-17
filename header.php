@@ -115,9 +115,6 @@
 					<div class="p-2 text-center text-bg-secondary">
 						<a href="http://certificaciones.coc-cordoba.org.ar/" class="link-light text-decoration-none" target="_blank"><i class="fa-solid fa-file-lines me-1"></i> Certificaciones</a>
 					</div>
-					<div class="p-2 text-center text-bg-light">
-						<a href="http://www.coc-autogestion.com.ar/" class="link-dark text-decoration-none" target="_blank"><i class="fa-solid fa-user me-1"></i> Autogestión Socios</a>
-					</div>
 				</div><!-- #accesos-directos -->
 			</div><!-- .fixed-top .bg-light -->
 
