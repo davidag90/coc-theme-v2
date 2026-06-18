@@ -112,9 +112,7 @@
 					</div><!-- bootscore_container_class(); -->
 				</nav><!-- .navbar -->
 				<div id="accesos-directos" class="d-lg-none">
-					<div class="p-2 text-center text-bg-secondary">
-						<a href="http://certificaciones.coc-cordoba.org.ar/" class="link-light text-decoration-none" target="_blank"><i class="fa-solid fa-file-lines me-1"></i> Certificaciones</a>
-					</div>
+					<a href="http://certificaciones.coc-cordoba.org.ar/" class="btn btn-dark text-uppercase mx-auto rounded-0 d-block" target="_blank"><i class="fa-solid fa-file-lines me-1"></i> Acceso a Certificados <i class="fa-solid fa-arrow-right-long"></i></a>
 				</div><!-- #accesos-directos -->
 			</div><!-- .fixed-top .bg-light -->
 
