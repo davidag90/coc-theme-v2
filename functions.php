@@ -101,6 +101,8 @@ function include_custom_shortcodes()
 	require_once(__DIR__ . '/inc/shortcodes.php');
 }
 
+require_once(__DIR__ . '/inc/inscripciones.php');
+
 add_action('rest_api_init', 'include_custom_api_routes');
 
 function include_custom_api_routes()
@@ -145,6 +147,10 @@ add_action('after_setup_theme', 'register_footer_menus', 0);
 since its no allowed buy the site owner */
 function single_item_cart($new_item, $product_id, $quantity)
 {
+	if (!$new_item) {
+		return $new_item; // Una validacion anterior ya rechazo el producto: no vaciar el carrito
+	}
+
 	if (!WC()->cart->is_empty()) {
 		WC()->cart->empty_cart();
 	}
@@ -153,6 +159,38 @@ function single_item_cart($new_item, $product_id, $quantity)
 }
 
 add_filter('woocommerce_add_to_cart_validation', 'single_item_cart', 20, 3);
+
+/* Bloquea el add-to-cart si la capacitacion vinculada no admite inscripciones */
+function coc_validar_inscripcion_add_to_cart($passed, $product_id, $quantity, $variation_id = 0, $variations = [])
+{
+	$id_a_validar = $variation_id ?: $product_id;
+	$estado = coc_inscripcion_permitida($id_a_validar);
+
+	if (!$estado['permitida']) {
+		wc_add_notice($estado['mensaje'], 'error');
+		return false;
+	}
+
+	return $passed;
+}
+
+add_filter('woocommerce_add_to_cart_validation', 'coc_validar_inscripcion_add_to_cart', 15, 5);
+
+/* Saca del carrito cualquier item cuya capacitacion ya no admita inscripciones */
+function coc_revalidar_inscripciones_carrito()
+{
+	foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item) {
+		$id_a_validar = $cart_item['variation_id'] ?: $cart_item['product_id'];
+		$estado = coc_inscripcion_permitida($id_a_validar);
+
+		if (!$estado['permitida']) {
+			WC()->cart->remove_cart_item($cart_item_key);
+			wc_add_notice($estado['mensaje'], 'error');
+		}
+	}
+}
+
+add_action('woocommerce_check_cart_items', 'coc_revalidar_inscripciones_carrito');
 
 // Disable AJAX Cart
 function register_ajax_cart() {}

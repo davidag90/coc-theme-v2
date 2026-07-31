@@ -17,15 +17,6 @@ function get_capacitacion_data($id_capacitacion)
    return $data;
 }
 
-function has_event_started($event_start_date)
-{
-   $event_date = DateTimeImmutable::createFromFormat('Ymd', $event_start_date);
-   $trigger_date = $event_date->modify('-1 day')->setTime(0, 0, 0);
-   $today = new DateTimeImmutable('today');
-
-   return $today >= $trigger_date;
-}
-
 function set_related_especialidades($related_especialidades, $especialidad_base_slug)
 {
    $slugs = [$especialidad_base_slug];
@@ -160,7 +151,7 @@ function get_related_capacitaciones($limit, $related_especialidades, $id_capacit
    return ob_get_clean();
 }
 
-function set_inscripcion_data($product_id, $inscripcion_value, $inscripcion_label, $state_inscripcion, $iniciada)
+function set_inscripcion_data($product_id, $inscripcion_label)
 {
    ob_start();
 
@@ -173,11 +164,13 @@ function set_inscripcion_data($product_id, $inscripcion_value, $inscripcion_labe
 
    $has_stock = true; // Default flag for standard products, not managing stock
 
-   if ($product->get_manage_stock()) {
+   if ($product && $product->get_manage_stock()) {
       $has_stock = $product->get_stock_quantity() > 0;
    }
 
-   if ($state_inscripcion === 'abiertas' && !$iniciada && $has_stock) {
+   $estado = coc_inscripcion_permitida($product_id);
+
+   if ($estado['permitida'] && $has_stock) {
       if ($is_variable) {
          $variations_ids = $product->get_children();
 
@@ -188,6 +181,11 @@ function set_inscripcion_data($product_id, $inscripcion_value, $inscripcion_labe
          echo '<option selected>Seleccionar categoría...</option>';
          foreach ($variations_ids as $variation) {
             $variation_product = wc_get_product($variation);
+
+            if (!$variation_product || !$variation_product->is_purchasable() || !$variation_product->is_in_stock()) {
+               continue;
+            }
+
             echo '<option value="' . $variation_product->get_id() . '">' . $variation_product->get_attribute('inscripcion') . '</option>';
          }
          echo '</select>';

@@ -211,7 +211,7 @@ $related_especialidades = set_related_especialidades($capacitacion_data['especia
                         <div class="inscripcion my-3">
                            <?php
                            if (!empty($capacitacion_data['producto_relacionado'])) {
-                              echo set_inscripcion_data($capacitacion_data['producto_relacionado']->ID, $capacitacion_data['tipo_inscripcion']['value'], $capacitacion_data['tipo_inscripcion']['label'], $capacitacion_data['estado_inscripciones'], $iniciada);
+                              echo set_inscripcion_data($capacitacion_data['producto_relacionado']->ID, $capacitacion_data['tipo_inscripcion']['label']);
                            }
                            ?>
                         </div><!-- .inscripcion -->
