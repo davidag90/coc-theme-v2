@@ -9,14 +9,16 @@
 
 function has_event_started($event_start_date)
 {
-	$event_date = DateTimeImmutable::createFromFormat('Ymd', $event_start_date);
+	// Zona horaria del sitio (Argentina, UTC-3): PHP corre en UTC dentro de WordPress
+	$timezone = wp_timezone();
+	$event_date = DateTimeImmutable::createFromFormat('Ymd', $event_start_date, $timezone);
 
 	if (!$event_date) {
 		return true; // Fecha invalida o vacia: se trata como ya iniciada (cerrada)
 	}
 
 	$trigger_date = $event_date->modify('-1 day')->setTime(0, 0, 0);
-	$today = new DateTimeImmutable('today');
+	$today = new DateTimeImmutable('today', $timezone);
 
 	return $today >= $trigger_date;
 }

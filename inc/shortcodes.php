@@ -72,7 +72,7 @@ function capacitaciones_front()
       echo '<div id="preloader" class="d-flex justify-content-center align-items-center">';
       echo '<div class="spinner-border" role="status"></div>';
       echo '<div class="d-flex align-items-center ms-2"><span class="d-block">Cargando...</span></p></div>';
-      echo '</div>'; // #preloader         
+      echo '</div>'; // #preloader
       echo '<div id="app-root" class="splide mb-5">';
       echo '<div class="splide__track">';
       echo '<ul class="splide__list">';
