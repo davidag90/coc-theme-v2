@@ -167,6 +167,12 @@ function coc_validar_inscripcion_add_to_cart($passed, $product_id, $quantity, $v
 	$estado = coc_inscripcion_permitida($id_a_validar);
 
 	if (!$estado['permitida']) {
+		// Con el carrito vacio WooCommerce no crea la sesion del visitante, y el aviso
+		// se pierde en la redireccion de finalizar-compra al carrito: se fuerza la cookie
+		if (WC()->session && !WC()->session->has_session()) {
+			WC()->session->set_customer_session_cookie(true);
+		}
+
 		wc_add_notice($estado['mensaje'], 'error');
 		return false;
 	}
